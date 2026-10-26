@@ -1,323 +1,40 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowDown, ArrowUpRight, Braces, Github, Layers3, Linkedin, MapPin, Terminal, Network, Award } from 'lucide-react';
 import { AIChat } from './components/AIChat';
 import { Navigation } from './components/Navigation';
 import { CVViewer } from './components/CVViewer';
-import { Github, Linkedin, Facebook, Mail, ArrowRight, Code2, Sparkles, Briefcase } from 'lucide-react';
+import { ProjectCard } from './components/ProjectCard';
+import { PortfolioFooter } from './components/PortfolioFooter';
+import { projects } from './lib/projects';
+
+const capabilities = [
+  { icon: Braces, title: 'Web development', description: 'Responsive interfaces with clear structure and attention to the details.', skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+  { icon: Terminal, title: 'Backend & data', description: 'APIs and data integrations that connect an interface to useful functionality.', skills: ['Node.js', 'Python', 'SQL', 'REST APIs'] },
+  { icon: Layers3, title: 'AI & developer tools', description: 'Exploring how retrieval and language models can make applications more useful.', skills: ['Upstash Vector', 'Groq', 'MCP', 'Git & GitHub'] },
+];
 
 export default function Home() {
-  const skills = [
-    'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js',
-    'Tailwind CSS', 'Python', 'SQL', 'Git', 'Docker'
-  ];
-
-  const projects = [
-    {
-      title: 'Digital Twin RAG System',
-      description: 'AI-powered interview preparation assistant using RAG technology.',
-      tech: ['Next.js', 'TypeScript', 'Upstash', 'AI/ML'],
-      year: '2025'
-    },
-    {
-      title: 'AI-Enhanced CV Website',
-      description: 'Modern, responsive portfolio website with dark mode.',
-      tech: ['Next.js', 'Tailwind CSS', 'Vercel'],
-      year: '2025',
-      link: 'https://week2-ai-cv-website.vercel.app/'
-    },
-  ];
-
-  return (
-    <div className="min-h-screen bg-black text-white transition-colors duration-300 overflow-x-hidden dark:bg-black dark:text-white light:bg-white light:text-gray-900">
-      {/* AI Chat Component */}
-      <AIChat />
-      
-      {/* Navigation */}
-      <Navigation />
-
-      {/* Geometric Background Shapes */}
-      <div className="geo-shape geo-circle w-32 h-32 top-20 right-10 dark:opacity-30 light:opacity-5" />
-      <div className="geo-shape geo-square w-24 h-24 bottom-40 left-10 dark:opacity-30 light:opacity-5" />
-      <div className="geo-shape geo-circle w-40 h-40 top-1/2 right-1/4 dark:opacity-20 light:opacity-5" />
-      
-      {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex items-center px-6 pt-20">
-        {/* Animated Blob - Hidden in Light Mode */}
-        <div className="hero-blob dark:block light:hidden" style={{ top: '20%', right: '10%' }} />
-        
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-6 z-10">
-            <div className="inline-block px-4 py-2 bg-gray-900 dark:bg-gray-900 light:bg-gray-100 rounded-full border border-gray-800 dark:border-gray-800 light:border-gray-200">
-              <span className="text-sm text-gray-400 dark:text-gray-400 light:text-gray-600">Welcome to my world</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-              HELLO I&apos;M<br />
-              <span className="text-gradient">Cedric Ramos</span>
-            </h1>
-            
-            <p className="text-lg text-gray-400 dark:text-gray-400 light:text-gray-600 max-w-lg">
-              I&apos;m a 20-year-old Full Stack Developer from Cauayan City, Philippines. Welcome to my portfolio world.
-            </p>
-            
-            <div className="flex flex-wrap gap-4">
-              <a href="mailto:contact@cedricramos.dev" className="btn-primary flex items-center gap-2">
-                <Mail className="w-5 h-5" /> Contact Me
-              </a>
-              <a href="/projects" className="btn-outline flex items-center gap-2">
-                View Projects <ArrowRight className="w-4 h-4" />
-              </a>
-              <CVViewer />
-            </div>
-          </div>
-
-          {/* Right Image with Stats */}
-          <div className="relative">
-            <div className="relative w-full max-w-md mx-auto profile-image-container">
-              {/* Main Photo Circle */}
-              <div className="relative w-full aspect-square rounded-full overflow-hidden border-4 border-[#00d9a3] dark:border-[#00d9a3] light:border-[#6366f1] shadow-2xl shadow-[#00d9a3]/20 light:shadow-[#6366f1]/20">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#00d9a3]/20 to-transparent dark:block light:hidden" />
-                <img 
-                  src="/cedric-photo.jpg" 
-                  alt="Cedric Ramos"
-                  className="w-full h-full object-cover relative z-10"
-                />
-              </div>
-
-              {/* Stats Badges - Using CSS Classes for Perfect Positioning */}
-              <div className="stats-badge stats-badge-top-right">
-                <div className="text-2xl font-bold text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">2</div>
-                <div className="text-xs text-gray-400 dark:text-gray-400 light:text-gray-600">Projects</div>
-              </div>
-              <div className="stats-badge stats-badge-bottom-left">
-                <div className="text-2xl font-bold text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">215+</div>
-                <div className="text-xs text-gray-400 dark:text-gray-400 light:text-gray-600">Hours</div>
-              </div>
-              <div className="stats-badge stats-badge-bottom-right">
-                <div className="text-2xl font-bold text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">97%</div>
-                <div className="text-xs text-gray-400 dark:text-gray-400 light:text-gray-600">Quality</div>
-              </div>
-            </div>
-          </div>
+  return <div className="portfolio-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a><Navigation /><AIChat />
+    <main id="main-content">
+      <section className="portfolio-hero portfolio-container" aria-labelledby="hero-heading">
+        <div className="hero-copy"><div className="eyebrow hero-eyebrow"><span className="status-dot" />DEVELOPMENT · DATA · TECHNOLOGY</div>
+          <h1 id="hero-heading">Thoughtful code.<br />Useful solutions.<br /><span>A human touch.</span></h1>
+          <p className="hero-intro">Hi, I&apos;m <strong>Cedric Ramos</strong> — a developer turning ideas into practical digital experiences.</p>
+          <p className="hero-description">From web applications and inventory systems to AI integration, I enjoy building, solving problems, and learning along the way.</p>
+          <div className="hero-buttons"><Link className="portfolio-button primary" href="/projects">Explore my work <ArrowUpRight size={18} /></Link><CVViewer /></div>
+          <div className="hero-location"><MapPin size={14} /><span>Cauayan City, Philippines</span><span className="location-divider" /><a href="https://github.com/cdrcrmss" target="_blank" rel="noopener noreferrer" aria-label="Cedric on GitHub"><Github size={17} /></a><a href="https://www.linkedin.com/in/cedric-ramos-548971286/" target="_blank" rel="noopener noreferrer" aria-label="Cedric on LinkedIn"><Linkedin size={17} /></a></div>
         </div>
+        <div className="hero-portrait"><div className="portrait-topline"><span>A LITTLE ABOUT THE PERSON</span><span>↘</span></div><div className="portrait-frame"><Image src="/cedric-photo.jpg" alt="Cedric Ramos" width={640} height={720} priority sizes="(max-width: 760px) 90vw, 40vw" /><span className="portrait-caption">Curious by nature.<br />A builder by choice.</span></div><div className="portrait-bottomline"><span>BASED IN THE PHILIPPINES</span><span>OPEN TO OPPORTUNITIES</span></div></div>
+        <a href="#work" className="hero-scroll"><ArrowDown size={15} />A selection of what I&apos;ve built</a>
       </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <Briefcase className="w-8 h-8 text-[#00d9a3]" />
-            <h2 className="text-4xl font-bold text-center">
-              About <span className="text-gradient">Me</span>
-            </h2>
-          </div>
-          <div className="modern-card">
-            <p className="text-lg text-gray-300 light:text-gray-700 mb-6 leading-relaxed">
-              I&apos;m a 20-year-old aspiring Full Stack Developer from Cauayan City, Philippines. 
-              I'm deeply passionate about web development and continuously exploring the world of 
-              modern JavaScript frameworks, frontend design, and backend technologies.
-            </p>
-            <p className="text-lg text-gray-300 light:text-gray-700 mb-6 leading-relaxed">
-              I enjoy creating user-friendly and visually appealing web applications while learning
-              new tools and best practices that enhance both performance and user experience. My goal
-              is to grow as a developer who builds meaningful and impactful digital solutions.
-            </p>
-            <p className="text-lg text-gray-300 light:text-gray-700 leading-relaxed">
-              When I'm not coding, you can find me experimenting with new technologies, contributing 
-              to projects, or enjoying outdoor adventures.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="py-20 px-6 bg-[#1a1f26] light:bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="section-title text-4xl md:text-5xl font-bold mb-4">
-              Skills & <span className="text-gradient">Expertise</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {skills.map((skill, index) => (
-              <div
-                key={skill}
-                className="skill-badge"
-                style={{ animationDelay: `${index * 0.05}s` }}
-              >
-                {skill}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="portfolio" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="section-title text-4xl md:text-5xl font-bold mb-4">
-              Featured <span className="text-gradient">Projects</span>
-            </h2>
-            <p className="text-gray-400 light:text-gray-600 max-w-2xl mx-auto">
-              Check out some of my recent work
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <div
-                key={project.title}
-                className="project-card"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <Code2 className="w-8 h-8 text-[#00d9a3]" />
-                  <span className="text-sm text-gray-500">{project.year}</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-                <p className="text-gray-400 light:text-gray-600 mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech) => (
-                    <span key={tech} className="skill-badge text-sm">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[#00d9a3] hover:text-[#00f5c4] transition font-medium"
-                  >
-                    View Project <ArrowRight className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 px-6 bg-[#1a1f26] light:bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8">
-            Get In <span className="text-gradient">Touch</span>
-          </h2>
-          <p className="text-lg text-gray-400 light:text-gray-600 mb-8 max-w-2xl mx-auto">
-            I'm always open to new opportunities, collaborations, and interesting projects. 
-            Feel free to reach out!
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="mailto:contact@cedricramos.dev" className="btn-primary flex items-center justify-center gap-2">
-              <Mail className="w-5 h-5" /> Send Email
-            </a>
-            <CVViewer />
-          </div>
-
-          <div className="flex gap-6 justify-center">
-            <a
-              href="https://github.com/cdrcrmss"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-[#0f1419] light:bg-white rounded-lg hover:scale-110 transition-transform border border-gray-800 light:border-gray-200"
-            >
-              <Github className="w-6 h-6" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/cedric-ramos-548971286/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-[#0f1419] light:bg-white rounded-lg hover:scale-110 transition-transform border border-gray-800 light:border-gray-200"
-            >
-              <Linkedin className="w-6 h-6" />
-            </a>
-            <a
-              href="https://www.facebook.com/cdrcrmss"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-[#0f1419] light:bg-white rounded-lg hover:scale-110 transition-transform border border-gray-800 light:border-gray-200"
-            >
-              <Facebook className="w-6 h-6" />
-            </a>
-          </div>
-
-          <div className="mt-12 p-6 bg-[#00d9a3]/10 dark:bg-[#00d9a3]/10 light:bg-[#6366f1]/10 border border-[#00d9a3]/30 dark:border-[#00d9a3]/30 light:border-[#6366f1]/30 rounded-2xl">
-            <div className="flex items-center justify-center gap-2 text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">
-              <Sparkles className="w-5 h-5 animate-pulse" />
-              <span className="text-sm font-medium">Try the AI chatbot in the bottom right corner!</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t border-gray-800 light:border-gray-200 bg-[#0f1419] light:bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            {/* About Column */}
-            <div>
-              <h3 className="text-lg font-bold mb-4 text-gradient">Cedric Ramos</h3>
-              <p className="text-sm text-gray-400 light:text-gray-600 mb-4">
-                Full Stack Developer specializing in AI-powered web applications with Next.js and modern technologies.
-              </p>
-              <div className="flex gap-3">
-                <a href="https://github.com/cdrcrmss" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00d9a3] transition">
-                  <Github className="w-5 h-5" />
-                </a>
-                <a href="https://www.linkedin.com/in/cedric-ramos-548971286/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00d9a3] transition">
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a href="https://www.facebook.com/cdrcrmss" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#00d9a3] transition">
-                  <Facebook className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Projects Column */}
-            <div>
-              <h3 className="text-sm font-bold mb-4 text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">Projects</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/projects" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">All Projects</a></li>
-                <li><a href="/advanced-features" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">Advanced Features</a></li>
-                <li><a href="/optimization" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">Optimization</a></li>
-              </ul>
-            </div>
-
-            {/* Resources Column */}
-            <div>
-              <h3 className="text-sm font-bold mb-4 text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">Resources</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/monitoring" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">Monitoring</a></li>
-                <li><a href="/mcp-integration" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">MCP Protocol</a></li>
-                <li><a href="/demo" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">Live Demos</a></li>
-              </ul>
-            </div>
-
-            {/* Contact Column */}
-            <div>
-              <h3 className="text-sm font-bold mb-4 text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">Contact</h3>
-              <ul className="space-y-2 text-sm">
-                <li className="text-gray-400 dark:text-gray-400 light:text-gray-600">Cauayan City, Philippines</li>
-                <li><a href="mailto:contact@cedricramos.dev" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">contact@cedricramos.dev</a></li>
-                <li><a href="/Cedric-Ramos-CV.pdf" target="_blank" className="text-gray-400 dark:text-gray-400 light:text-gray-600 hover:text-[#00d9a3] dark:hover:text-[#00d9a3] light:hover:text-[#6366f1] transition">Download CV</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-800 light:border-gray-200 pt-8 text-center">
-            <p className="text-gray-500 dark:text-gray-500 light:text-gray-600 text-sm mb-2">© 2025 Lord Cedric D. Ramos. Built with Next.js</p>
-            <p className="text-gray-600 dark:text-gray-600 light:text-gray-500 text-xs">
-              <span className="text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]">Digital Twin RAG</span> · 
-              <span className="text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]"> MCP Protocol</span> · 
-              <span className="text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]"> Upstash Vector</span> · 
-              <span className="text-[#00d9a3] dark:text-[#00d9a3] light:text-[#6366f1]"> Groq LLM</span>
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
+      <div className="stack-strip"><div className="portfolio-container"><span className="eyebrow">MY EVERYDAY TOOLKIT</span><div><span>Next.js</span><span>React</span><span>TypeScript</span><span>Python</span><span>Tailwind CSS</span><span>Git</span></div></div></div>
+      <section className="portfolio-section portfolio-container" id="work" aria-labelledby="work-heading"><div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2 id="work-heading">Ideas put into practice<span className="brand-dot">.</span></h2></div><Link className="text-link" href="/projects">Explore the projects <ArrowUpRight size={16} /></Link></div><div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</div></section>
+      <section className="about-section" id="about" aria-labelledby="about-heading"><div className="portfolio-container about-grid"><div><span className="eyebrow">02 / THE PERSON BEHIND THE CODE</span><h2 id="about-heading">A builder&apos;s mindset.<br /><span className="muted-heading">A learner&apos;s curiosity.</span></h2><a className="text-link" href="/Cedric-Ramos-CV.pdf" target="_blank" rel="noopener noreferrer">Get to know my background <ArrowUpRight size={16} /></a></div><div className="about-copy"><p>I&apos;m Cedric, a developer from Cauayan City, Philippines. I enjoy turning an idea into something people can use — from the first interface to the code behind it.</p><p>My work spans web development, AI integration, and a capstone Supplies and Equipment Inventory System with Predictive Analytics. Alongside building software, I&apos;ve earned the Certiport IT Specialist — Networking certification.</p><p>I&apos;m open to opportunities across software and IT where I can contribute, learn from others, and keep developing practical skills.</p><div className="about-note"><span className="status-dot" />Interested in opportunities & collaboration</div></div></div></section>
+      <section className="portfolio-section portfolio-container" id="skills" aria-labelledby="skills-heading"><div className="section-heading"><div><span className="eyebrow">03 / WHAT I WORK WITH</span><h2 id="skills-heading">The tools behind the work<span className="brand-dot">.</span></h2></div><p className="section-aside">A growing toolkit.<br />Put into practice through projects.</p></div><div className="capability-grid">{capabilities.map(({ icon: Icon, title, description, skills }) => <article className="capability-card" key={title}><Icon size={24} strokeWidth={1.5} /><h3>{title}</h3><p>{description}</p><ul className="tech-tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div></section>
+      <section className="credentials-section portfolio-container" id="credentials" aria-labelledby="credentials-heading"><div className="section-heading"><div><span className="eyebrow">04 / CONTINUED LEARNING</span><h2 id="credentials-heading">Building a stronger foundation<span className="brand-dot">.</span></h2></div></div><article className="credential-card"><div className="credential-icon"><Network size={30} strokeWidth={1.5} /></div><div><span className="eyebrow">CERTIPORT · IT SPECIALIST</span><h3>Networking</h3><p>Awarded October 22, 2026 · Certiport</p><a href="/Cedric-Ramos-Networking-Certificate.pdf" target="_blank" rel="noopener noreferrer" className="text-link credential-link">View certificate <ArrowUpRight size={15} /></a></div><span className="credential-badge"><Award size={17} />Certification</span></article></section>
+      <section className="contact-section portfolio-container" id="contact" aria-labelledby="contact-heading"><div className="contact-panel"><div><span className="eyebrow">05 / LET&apos;S CONNECT</span><h2 id="contact-heading">Good work starts<br />with a conversation.</h2><p>Have an opportunity, a project, or an idea?<br />I&apos;d love to hear about it.</p></div><div className="contact-actions"><a className="portfolio-button primary" href="mailto:cedricramos52@gmail.com">Let&apos;s talk <ArrowUpRight size={18} /></a><a className="contact-email" href="mailto:cedricramos52@gmail.com">cedricramos52@gmail.com</a><a className="text-link" href="https://www.linkedin.com/in/cedric-ramos-548971286/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><span className="contact-small">Explore my background with the AI assistant.</span></div></div></section>
+    </main><PortfolioFooter />
+  </div>;
 }

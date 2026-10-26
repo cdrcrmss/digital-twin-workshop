@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Lord Cedric D. Ramos - Full Stack Developer",
-  description: "Portfolio of Lord Cedric D. Ramos, an aspiring Full Stack Developer from Philippines specializing in React, Next.js, and modern web technologies with AI integration.",
+  title: "Cedric Ramos | Software & IT Portfolio",
+  description: "Projects and credentials of Cedric Ramos, a developer from the Philippines working with Laravel, Next.js, AI integration, and inventory management systems.",
 };
 
 export default function RootLayout({
@@ -41,7 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-300`}
+        className="antialiased transition-colors duration-300"
       >
         {children}
       </body>
