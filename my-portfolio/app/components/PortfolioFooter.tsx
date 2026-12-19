@@ -1,5 +1,27 @@
 import Link from 'next/link';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import { profile } from '../lib/profile';
 
 export function PortfolioFooter() {
-  return <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link href="/" className="wordmark">Cedric Ramos<span className="brand-dot">.</span></Link><p>Built with care. Always learning.</p><div><a href="https://github.com/cdrcrmss" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:cedricramos52@gmail.com">Email ↗</a><Link href="/documentation">Technical notes ↗</Link></div></div></footer>;
+  return (
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <p>
+          © {new Date().getFullYear()} {profile.name}. Built with Next.js and deployed on Vercel.
+        </p>
+        <div className="footer-links">
+          <Link href="/documentation">Technical notes</Link>
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <Github size={17} />
+          </a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <Linkedin size={17} />
+          </a>
+          <a href={`mailto:${profile.email}`} aria-label="Email">
+            <Mail size={17} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
 }

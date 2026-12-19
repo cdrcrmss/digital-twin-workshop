@@ -1,19 +1,113 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Braces, Github, Layers3, Sparkles, Package, TrendingUp } from 'lucide-react';
-import type { PortfolioProject } from '../lib/projects';
+import { ArrowUpRight, Bot, Github, LayoutTemplate, PackageSearch } from 'lucide-react';
+import type { PortfolioProject, ProjectIcon } from '../lib/projects';
 
-export function ProjectVisual({ variant }: { variant: PortfolioProject['visual'] }) {
-  return <div className={`project-visual visual-${variant}`} aria-hidden="true">
-    {variant === 'inventory' ? <div className="inventory-preview"><div className="preview-toolbar"><Package size={16} /><strong>Inventory intelligence</strong><span>CAPSTONE</span></div><div className="inventory-title">A clearer view.<br /><em>A step ahead.</em></div><div className="inventory-modules"><span><Package size={22} />Supplies & equipment</span><span><TrendingUp size={22} />Predictive analytics</span></div><span className="concept-label">PROJECT CONCEPT / NOT A PRODUCT SCREENSHOT</span></div> : variant === 'twin' ? <div className="twin-preview"><div className="preview-toolbar"><span className="preview-dots">● ● ●</span><span>digital twin / assistant</span><Sparkles size={13} /></div><div className="preview-conversation"><div className="preview-question">What has Cedric been building?</div><div className="preview-answer"><span className="preview-avatar">cr.</span><div><strong>Let&apos;s explore his work.</strong><p>Web applications. Thoughtful interfaces.<br />AI-powered experiences.</p><span className="source-chip">↗ Grounded in profile context</span></div></div></div><div className="pipeline"><span>Question</span><i>→</i><span>Vector search</span><i>→</i><span>Response</span></div></div> : <div className="portfolio-preview"><div className="mini-nav"><strong>cr.</strong><span>Work &nbsp; About &nbsp; Contact</span></div><div className="mini-body"><span className="mini-eyebrow">DEVELOPER & CREATIVE PROBLEM SOLVER</span><strong>Ideas into<br /><em>digital experiences.</em></strong><span className="mini-button">Explore my work ↗</span></div><div className="mini-cards"><span><Braces size={20} />Web development</span><span><Layers3 size={20} />AI integration</span></div></div>}
-    <span className="visual-label">{variant === 'inventory' ? 'ORGANIZE → ANTICIPATE' : variant === 'twin' ? 'RETRIEVAL → GENERATION' : 'DESIGN → DEVELOPMENT'}</span>
-  </div>;
+const icons: Record<ProjectIcon, typeof Bot> = {
+  inventory: PackageSearch,
+  ai: Bot,
+  web: LayoutTemplate,
+};
+
+export function ProjectCover({ project }: { project: PortfolioProject }) {
+  if (project.image) {
+    return (
+      <div className="project-cover has-image">
+        <Image src={project.image} alt={`${project.title} screenshot`} fill sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+    );
+  }
+  const Icon = icons[project.icon];
+  return (
+    <div className={`project-cover cover-${project.icon}`} aria-hidden="true">
+      <div className="cover-grid" />
+      <div className="cover-content">
+        <span className="cover-icon"><Icon size={30} strokeWidth={1.6} /></span>
+        <span className="cover-category">{project.category}</span>
+        <span className="cover-tech">{project.technologies.slice(0, 4).join(' · ')}</span>
+      </div>
+    </div>
+  );
 }
 
-export function ProjectCard({ project, details = false }: { project: PortfolioProject; details?: boolean }) {
-  return <article className="work-card" id={project.id}>
-    <Link href={`/projects#${project.id}`} className="project-visual-link" aria-label={`Read about ${project.title}`}><ProjectVisual variant={project.visual} /></Link>
-    <div className="work-card-content"><div className="project-meta"><span>{project.category}</span><span>/{project.number}</span></div><h3><Link href={`/projects#${project.id}`}>{project.title}</Link><ArrowUpRight size={22} /></h3><p>{project.description}</p><ul className="tech-tags" aria-label={project.visual === 'inventory' ? 'Project focus' : 'Technologies'}>{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
-    {details && <details className="case-study"><summary>Inside the project <span>+</span></summary><div><h4>The challenge</h4><p>{project.challenge}</p><h4>Project overview</h4><p>{project.implementation}</p><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div></details>}
-    <div className="project-links">{project.demoUrl && <Link href={project.demoUrl}>{project.demoLabel}<ArrowUpRight size={15} /></Link>}{project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer"><Github size={15} />Source code</a>}{!details && <Link href={`/projects#${project.id}`} className="case-study-link">Project details <ArrowUpRight size={15} /></Link>}</div></div>
-  </article>;
+function ProjectLinks({ project }: { project: PortfolioProject }) {
+  if (!project.demoUrl && !project.sourceUrl) return null;
+  return (
+    <div className="project-links">
+      {project.demoUrl && (
+        <Link className="btn btn-solid btn-sm" href={project.demoUrl}>
+          {project.demoLabel ?? 'Live demo'} <ArrowUpRight size={15} />
+        </Link>
+      )}
+      {project.sourceUrl && (
+        <a className="btn btn-ghost btn-sm" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+          <Github size={15} /> Source code
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Compact card used in the home page project grid. */
+export function ProjectCard({ project, featured = false }: { project: PortfolioProject; featured?: boolean }) {
+  return (
+    <article className={`work-card${featured ? ' is-featured' : ''}`}>
+      <Link href={`/projects#${project.id}`} className="project-cover-link" aria-label={`Read more about ${project.title}`}>
+        <ProjectCover project={project} />
+      </Link>
+      <div className="project-body">
+        <span className="kicker">{project.category}</span>
+        <h3>
+          <Link href={`/projects#${project.id}`}>{project.title}</Link>
+        </h3>
+        <p>{project.description}</p>
+        <ul className="tags" aria-label="Technologies">
+          {project.technologies.map(tech => <li key={tech}>{tech}</li>)}
+        </ul>
+        <Link href={`/projects#${project.id}`} className="text-link">
+          View case study <ArrowUpRight size={15} />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+/** Full case-study layout used on the projects page. */
+export function ProjectCaseStudy({ project, index }: { project: PortfolioProject; index: number }) {
+  return (
+    <article className="case-study" id={project.id}>
+      <ProjectCover project={project} />
+      <div className="case-body">
+        <div className="case-head">
+          <span className="kicker">{String(index + 1).padStart(2, '0')} · {project.category}</span>
+          <h2>{project.title}</h2>
+          <p className="lead">{project.description}</p>
+        </div>
+
+        <dl className="case-meta">
+          {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
+          {project.year && <div><dt>Year</dt><dd>{project.year}</dd></div>}
+          <div><dt>Stack</dt><dd>{project.technologies.join(', ')}</dd></div>
+        </dl>
+
+        <div className="case-columns">
+          <div>
+            <h3>The challenge</h3>
+            <p>{project.challenge}</p>
+          </div>
+          <div>
+            <h3>The approach</h3>
+            <p>{project.implementation}</p>
+          </div>
+        </div>
+
+        <h3>Key features</h3>
+        <ul className="check-list">
+          {project.features.map(feature => <li key={feature}>{feature}</li>)}
+        </ul>
+
+        <ProjectLinks project={project} />
+      </div>
+    </article>
+  );
 }
